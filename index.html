@@ -1,26 +1,64 @@
-<!-- Main Landing Page -->
-<div id="welcome-screen" class="active">
-    <h1>MOTOR GAMES</h1>
-    <p class="author">~by legend_saksham</p>
-    <button id="play-btn">PLAY</button>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTOR GAMES by legend_saksham</title>
+    <!-- Linking your external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<!-- Mode & Vehicle Selection Screen -->
-<div id="selection-screen" class="hidden">
-    <h2>SELECT YOUR MODE</h2>
-    <button onclick="selectMode('F1')">Formula 1</button>
-    <button onclick="selectMode('MotoGT')">Moto GT</button>
-    
-    <!-- Dynamic sub-menus appear here based on selection (Teams or Cars) -->
-    <div id="sub-selection"></div>
-</div>
-
-<!-- The Core Racing Canvas -->
-<div id="game-screen" class="hidden">
-    <div id="hud">
-        <div>Health: <span id="player-health">100</span>%</div>
-        <div>Lap: <span id="player-lap">1/3</span></div>
-        <button id="pit-btn" onclick="triggerPitStop()">ENTER PIT STOP</button>
+    <!-- State 1: Main Welcome Landing Page -->
+    <div id="welcome-screen" class="screen active">
+        <div class="pixel-box">
+            <h1>MOTOR GAMES</h1>
+            <p class="author">~by legend_saksham</p>
+            <button id="play-btn" onclick="goToSelection()">PLAY</button>
+        </div>
     </div>
-    <canvas id="raceCanvas"></canvas>
-</div>
+
+    <!-- State 2: Mode & Vehicle Selection Screen -->
+    <div id="selection-screen" class="screen hidden">
+        <div class="pixel-box">
+            <h2>SELECT YOUR MODE</h2>
+            <div class="mode-buttons">
+                <button class="btn-mode" onclick="selectMode('F1')">Formula 1</button>
+                <button class="btn-mode" onclick="selectMode('MotoGT')">Moto GT</button>
+            </div>
+            
+            <!-- Dynamic selection menus populated via JavaScript -->
+            <div id="sub-selection" class="hidden">
+                <h3 id="sub-title">CHOOSE YOUR TEAM</h3>
+                <div id="options-container"></div>
+            </div>
+
+            <button class="btn-back" onclick="goToWelcome()">BACK</button>
+        </div>
+    </div>
+
+    <!-- State 3: The Core 2D Pixel Racing Engine Canvas -->
+    <div id="game-screen" class="screen hidden">
+        <!-- Heads Up Display UI Overlay -->
+        <div id="hud">
+            <div class="hud-item">MODE: <span id="hud-mode">-</span></div>
+            <div class="hud-item">TEAM/CAR: <span id="hud-choice">-</span></div>
+            <div class="hud-item">LAP: <span id="player-lap">1 / 3</span></div>
+            <div class="hud-item">
+                HEALTH: 
+                <div class="health-bar-container">
+                    <div id="health-bar-fill"></div>
+                </div>
+                <span id="player-health">100</span>%
+            </div>
+            <button id="pit-btn" class="hidden" onclick="triggerPitStop()">ENTER PIT STOP</button>
+        </div>
+        
+        <!-- The canvas element where pixel art drawing takes place -->
+        <canvas id="raceCanvas"></canvas>
+    </div>
+
+    <!-- Linking your game logic script at the very end -->
+    <script src="game.js"></script>
+</body>
+</html>
