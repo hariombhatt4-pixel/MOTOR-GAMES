@@ -65,3 +65,75 @@ canvas {
 #message.visible {
   opacity: 1;
 }
+
+#controls {
+  position: fixed;
+  inset: auto 0 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0 24px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#pad,
+#gather {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#pad {
+  width: 130px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff70;
+  border-radius: 50%;
+  background: #10201788;
+}
+
+#pad-knob {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #ffffffaa;
+  border-radius: 50%;
+  background: #c6f6a4bb;
+  transition: transform 40ms linear;
+}
+
+#gather {
+  min-width: 88px;
+  min-height: 64px;
+  border: 2px solid #ffffff80;
+  border-radius: 18px;
+  background: #284f37dd;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+}
+
+#gather:active {
+  background: #4b8857;
+}
+
+@media (max-height: 500px) {
+  #controls {
+    bottom: 10px;
+  }
+
+  #pad {
+    width: 100px;
+    height: 100px;
+  }
+
+  #pad-knob {
+    width: 40px;
+    height: 40px;
+  }
+
+  #gather {
+    min-height: 52px;
+  }
+}
