@@ -1,146 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOTOR GAMES</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Wilds</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <!-- ================= WELCOME ================= -->
-
-    <section id="welcomeScreen" class="screen active">
-        <div class="scanlines"></div>
-
-        <div class="logo">
-            <h1>MOTOR</h1>
-            <h1>GAMES</h1>
-            <p>~by legend_saksham</p>
-        </div>
-
-        <button id="playBtn" class="pixelButton">
-            PLAY
-        </button>
-
-        <p class="press">PRESS PLAY TO START</p>
-    </section>
-
-
-    <!-- ================= GAME MODE ================= -->
-
-    <section id="modeScreen" class="screen">
-
-        <h2>SELECT GAME</h2>
-
-        <div class="gameChoices">
-
-            <button class="gameCard" data-mode="f1">
-                <span class="emoji">🏎️</span>
-                <h3>F1</h3>
-                <p>Formula Racing</p>
-            </button>
-
-            <button class="gameCard" data-mode="moto">
-                <span class="emoji">🏁</span>
-                <h3>MOTO GT</h3>
-                <p>GT Car Racing</p>
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= CAR SELECTION ================= -->
-
-    <section id="selectionScreen" class="screen">
-
-        <h2 id="selectionTitle">SELECT YOUR TEAM</h2>
-
-        <div id="carChoices" class="carChoices"></div>
-
-        <button id="startRaceBtn" class="pixelButton">
-            START RACE
-        </button>
-
-    </section>
-
-
-    <!-- ================= GAME ================= -->
-
-    <section id="gameScreen" class="screen">
-
-        <div id="hud">
-
-            <div class="hudBox">
-                LAP
-                <strong>
-                    <span id="currentLap">1</span>/<span id="totalLaps">5</span>
-                </strong>
-            </div>
-
-            <div class="hudBox">
-                POSITION
-                <strong>
-                    <span id="position">1</span>/11
-                </strong>
-            </div>
-
-            <div class="hudBox">
-                SPEED
-                <strong>
-                    <span id="speed">0</span> KM/H
-                </strong>
-            </div>
-
-            <div class="hudBox healthBox">
-                HEALTH
-                <div class="healthOuter">
-                    <div id="healthBar"></div>
-                </div>
-                <span id="healthText">100%</span>
-            </div>
-
-        </div>
-
-
-        <canvas id="gameCanvas" width="1000" height="600"></canvas>
-
-        <div id="pitMessage">
-            PIT STOP REQUIRED
-        </div>
-
-        <div id="controls">
-            ↑ ACCELERATE
-            &nbsp;&nbsp;
-            ← → STEER
-            &nbsp;&nbsp;
-            ↓ BRAKE
-            &nbsp;&nbsp;
-            SPACE PIT STOP
-        </div>
-
-    </section>
-
-
-    <!-- ================= FINISH ================= -->
-
-    <section id="finishScreen" class="screen">
-
-        <h1>RACE FINISHED</h1>
-
-        <div id="result"></div>
-
-        <button id="restartBtn" class="pixelButton">
-            BACK TO MENU
-        </button>
-
-    </section>
-
-
-    <script src="game.js"></script>
-
+  <main id="game">
+    <canvas id="world" aria-label="Game world"></canvas>
+    <div id="hud">
+      <strong>Little Wilds</strong>
+      <span id="position">X: 0 · Y: 0</span>
+      <span id="inventory">Berries: 0</span>
+      <span class="help">Move: WASD / arrows · Gather: E</span>
+    </div>
+    <div id="message" aria-live="polite"></div>
+  </main>
 </body>
 </html>
