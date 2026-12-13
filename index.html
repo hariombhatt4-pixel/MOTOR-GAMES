@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>Little Wilds</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -10,12 +10,43 @@
 <body>
   <main id="game">
     <canvas id="world" aria-label="Game world"></canvas>
-    <div id="hud">
+
+    <section id="hud">
       <strong>Little Wilds</strong>
       <span id="position">X: 0 · Y: 0</span>
-      <span id="inventory">Berries: 0</span>
-      <span class="help">Move: WASD / arrows · Gather: E</span>
+      <span id="money">Money: $10</span>
+      <span id="inventory">Berries: 0/10 · Wood: 0</span>
+      <span id="supplies">Berry seeds: 0 · Saplings: 0 · Axe: No</span>
+      <span id="status">Find the shop sign near spawn.</span>
+      <span class="help">Move: WASD/arrows · Gather: E · Shop: F / Enter</span>
+    </section>
+
+    <button id="shopHint" type="button">Shop</button>
+
+    <section id="shopPanel" aria-label="Shop" hidden>
+      <button id="closeShop" class="close" type="button" aria-label="Close shop">×</button>
+      <h2>Little Wilds Shop</h2>
+      <p id="shopMessage">Buy supplies, sell your harvest, or plant seeds.</p>
+
+      <div class="shopButtons">
+        <button id="sellBerries" type="button">Sell berries — $2 each</button>
+        <button id="sellWood" type="button">Sell wood — $5 each</button>
+        <button id="buySeeds" type="button">Buy berry seed — $1</button>
+        <button id="buySaplings" type="button">Buy tree sapling — $2</button>
+        <button id="buyAxe" type="button">Buy axe — $10</button>
+      </div>
+    </section>
+
+    <div id="controls">
+      <div id="pad" aria-label="Movement control">
+        <div id="pad-knob"></div>
+      </div>
+      <div id="actionButtons">
+        <button id="plant" type="button">Plant</button>
+        <button id="gather" type="button">Gather</button>
+      </div>
     </div>
+
     <div id="message" aria-live="polite"></div>
   </main>
 </body>
